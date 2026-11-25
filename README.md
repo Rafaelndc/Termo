@@ -1,24 +1,22 @@
-# Campo Minado
-O jogador deverá explorar um tabuleiro retangular contendo bombas escondidas. A cada
-rodada, informa uma linha e uma coluna. Caso a posição escolhida não contenha uma bomba,
-o programa revela quantas bombas existem nas oito posições vizinhas, incluindo as diagonais.
-O tabuleiro secreto e o tabuleiro apresentado ao jogador devem ser mantidos separadamente.
-As posições fora dos limites da matriz não devem ser consideradas durante a contagem de
-vizinhos.
+# Termo
+O programa deverá implementar uma versão em terminal do jogo Termo (Wordle). Uma
+
+palavra secreta é escolhida e o jogador possui um número limitado de tentativas para descobri-
+la.
+
+Após cada tentativa, o programa fornece informações sobre cada letra:
+* [V]: letra correta e na posição correta;
+* [A]: letra existente na palavra, mas em outra posição;
+* [X]: letra que não deve ser considerada presente naquela tentativa.
 Arquivos
-* tabuleiro.txt: contém o mapa inicial, utilizando B para bomba e . para posição livre.
-Exemplo:
-. . . B .
-. B . . .
-. . . . .
-B . . . B
-. . . . .
+* palavras.txt: conjunto de palavras que podem ser sorteadas;
+* historico.txt: registro dos resultados das partidas.
 Requisitos mínimos
-1. Ler o tabuleiro a partir do arquivo.
-2. Exibir ao jogador apenas as posições já reveladas.
-3. Verificar corretamente os limites da matriz ao examinar posições vizinhas.
-4. Para cada posição livre revelada, mostrar a quantidade de bombas adjacentes.
-5. Não permitir que uma posição já revelada seja utilizada novamente.
-6. Encerrar a partida em vitória quando todas as posições livres tiverem sido reveladas.
-7. Encerrar a partida em derrota quando o jogador revelar uma bomba.
-8. Informar ao final o resultado da partida.
+1. Sortear uma palavra do arquivo.
+2. Aceitar apenas tentativas com o tamanho correto.
+3. Considerar equivalentes letras maiúsculas e minúsculas.
+4. Comparar a tentativa com a palavra secreta e produzir o feedback para todas as posições.
+5. Tratar corretamente palavras com letras repetidas.
+6. Encerrar a partida quando a palavra for descoberta ou o número máximo de tentativas
+for atingido.
+7. Registrar o resultado em historico.txt.
