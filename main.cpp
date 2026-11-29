@@ -7,10 +7,17 @@ int main() {
 
     while (tentativa < 6) {
         cout << "--- CHUTE [" << tentativa+1 << "/6] ---" << endl;
-        // recebe
+
+        for (int i=0; i<5; i++) cin >> palavra[i];
+        cin.ignore(100, '\n');
+    
+        cout << "Palavra => ";
+        for (int i=0; i<5; i++) cout << palavra[i];
+
+        cout << endl;
         tentativa++;
     }
 
-    cout << "\n--- FIM ---" << endl;
+    cout << "--- FIM ---" << endl;
     return 0;
 }
