@@ -23,20 +23,19 @@ int main() {
 
     cout << palavrasorteada << endl;
 
-    char chute[5];
-    int tentativa = 0;
+    string chute;
+    int tentativa=0;
 
-    while (tentativa < 6) {
+    while(tentativa < 6){
         cout << "--- CHUTE [" << tentativa + 1 << "/6] ---" << endl;
+        cin >> chute;
 
-        for (int i = 0; i < 5; i++) cin >> chute[i];
-        cin.ignore(100, '\n');
-
-        cout << "Palavra => ";
-        for (int i = 0; i < 5; i++) cout << chute[i];
-
-        cout << endl;
-        tentativa++;
+        if(chute.size()!=5)
+            cout << "A palavra deve ter 5 letras! Tente novamente." << endl;
+        else{
+            cout << "Palavra => " << chute << endl;
+            tentativa++;
+        }
     }
 
     cout << "--- FIM ---" << endl;
