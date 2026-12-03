@@ -11,9 +11,16 @@ int main() {
 
     ifstream fin("palavras.txt");
     if (!fin.is_open()) {
-        cout << "Nao foi possivel abrir o arquivo." << endl;
+        cout << "Nao foi possivel abrir o arquivo de palavras." << endl;
         return 1;
     }
+
+    ofstream fout("historico.txt", ios::app);
+    if (!fout.is_open()) {
+        cout << "Nao foi possivel abrir o arquivo de historico." << endl;
+        return 1;
+    }
+    fout << "--- NOVO JOGO ---\n" ;
 
     vector<string> palavras;
     string palavra;
@@ -37,7 +44,6 @@ int main() {
         if (chute.size() !=5 ) cout << "A palavra deve ter 5 letras! Tente novamente." << endl;
         else {
             string resultado = "XXXXX";
-
             for (int i=0; i<5; i++) {
                 if (chute[i] == gabarito[i]) resultado[i] = 'V';
                 else {
@@ -46,8 +52,8 @@ int main() {
                     }
                 }
             }
-
             cout << "Resultado => " << resultado << endl;
+            fout << "Tentativa " << tentativa + 1 << ": " << chute << endl;
 
             if (chute == gabarito){
                 cout << "Parabens! Voce acertou!" << endl;
@@ -57,7 +63,10 @@ int main() {
         }
     }
 
+    fout << "A palavra era: " << gabarito << endl;
     cout << "A palavra era: " << gabarito << endl;
     cout << "--- FIM ---" << endl;
+    
+    fout.close();
     return 0;
 }
