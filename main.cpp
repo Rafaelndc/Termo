@@ -33,8 +33,25 @@ int main() {
 
         if (chute.size()!=5) cout << "A palavra deve ter 5 letras! Tente novamente." << endl;
         else {
-            cout << "Palavra => " << chute << endl;
-            if (chute == gabarito) break;
+            string resultado = "XXXXX";
+
+            for(int i=0; i<5; i++){
+                if(chute[i] == gabarito[i]) resultado[i] = 'V';
+                else{
+                    for(int k=0; k<5; k++){
+                        if(chute[i] == gabarito[k]) resultado[i]='A';
+                    }
+                }
+            }
+
+
+            cout << "Palavra  => " << chute << endl;
+            cout << "resultado => " << resultado << endl;
+
+            if (chute == gabarito){
+                cout << "Parabens! Voce acertou!" << endl;
+                break;
+            } 
             else tentativa++;
         }
     }
