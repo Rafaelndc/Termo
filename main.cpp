@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
+#define QTD 100
 
 int main() {
     srand(time(NULL));
@@ -18,23 +19,23 @@ int main() {
     }
     fin.close();
 
-    int j = rand() % palavras.size();
-    string palavrasorteada = palavras[j];
+    int j = rand() % QTD;
+    string gabarito = palavras[j];
 
-    cout << palavrasorteada << endl;
+    cout << gabarito << endl;
 
     string chute;
     int tentativa=0;
 
-    while(tentativa < 6){
+    while (tentativa<6) {
         cout << "--- CHUTE [" << tentativa + 1 << "/6] ---" << endl;
         cin >> chute;
 
-        if(chute.size()!=5)
-            cout << "A palavra deve ter 5 letras! Tente novamente." << endl;
-        else{
+        if (chute.size()!=5) cout << "A palavra deve ter 5 letras! Tente novamente." << endl;
+        else {
             cout << "Palavra => " << chute << endl;
-            tentativa++;
+            if (chute == gabarito) break;
+            else tentativa++;
         }
     }
 
